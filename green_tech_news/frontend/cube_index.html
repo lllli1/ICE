@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Tech Cube Display</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #0d2d1c 0%, #001a10 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'PingFang SC', sans-serif;
+    color: #fff;
+  }
+
+  .green-waves {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+      135deg,
+      rgba(0, 255, 128, 0.2) 0px,
+      rgba(0, 255, 128, 0.05) 50px,
+      transparent 100px,
+      transparent 150px
+    );
+    animation: waveMove 15s linear infinite;
+    filter: blur(90px);
+    opacity: 0.6;
+  }
+
+  @keyframes waveMove {
+    from { transform: translate(0, 0) rotate(0deg); }
+    to { transform: translate(-300px, -300px) rotate(360deg); }
+  }
+
+  .particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .particles span {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgba(0, 255, 128, 0.7);
+    border-radius: 50%;
+    animation: float 10s linear infinite;
+    box-shadow: 0 0 8px rgba(0, 255, 128, 0.5);
+  }
+
+  @keyframes float {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+  }
+
+  .cube-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    perspective: 1200px;
+    z-index: 2;
+  }
+
+  .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    background: linear-gradient(145deg, rgba(0, 64, 32, 0.5), rgba(0, 128, 64, 0.3));
+    border: 2px solid rgba(0, 255, 128, 0.4);
+    box-shadow: 0 0 30px rgba(0, 255, 128, 0.3), inset 0 0 40px rgba(0, 255, 128, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transform: scale(0.8) rotateY(0deg);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .face.active {
+    opacity: 1;
+    transform: scale(1.15) rotateY(0deg);
+    z-index: 5;
+  }
+
+  .face.fade-out {
+    opacity: 0;
+    transform: scale(0.8) rotateY(90deg);
+  }
+
+  .text {
+    font-size: 30px;
+    font-weight: 700;
+    color: #baffc9;
+    text-shadow: 0 0 12px rgba(0, 255, 128, 0.7);
+    margin-bottom: 20px;
+    pointer-events: none;
+    letter-spacing: 1px;
+  }
+
+  .images {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .images img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+    border: 2px solid rgba(0, 255, 128, 0.3);
+    filter: brightness(0.9);
+  }
+
+  .images img:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 0 25px rgba(0, 255, 128, 0.9);
+    filter: brightness(1.1);
+  }
+
+  .hotzone {
+    position: absolute;
+    background: transparent;
+  }
+  .top-zone    { top: -150px; left: 0; width: 100%; height: 150px; }
+  .bottom-zone { bottom: -150px; left: 0; width: 100%; height: 150px; }
+  .left-zone   { left: -150px; top: 0; width: 150px; height: 100%; }
+  .right-zone  { right: -150px; top: 0; width: 150px; height: 100%; }
+</style>
+</head>
+<body>
+  <div class="green-waves"></div>
+  <div class="particles" id="particles"></div>
+
+  <div class="cube-container" id="cube">
+    <div class="face active" data-url="index.html">
+      <div class="text">Green Technology</div>
+      <div class="images">
+        <img src="https://picsum.photos/id/1011/300/300" alt="Image1">
+        <img src="https://picsum.photos/id/1015/300/300" alt="Image2">
+        <img src="https://picsum.photos/id/1016/300/300" alt="Image3">
+      </div>
+    </div>
+
+    <div class="face" data-url="#"><div class="text">Smart Energy</div>
+      <div class="images">
+        <img src="https://picsum.photos/id/1021/300/300" alt="Image1">
+        <img src="https://picsum.photos/id/1025/300/300" alt="Image2">
+        <img src="https://picsum.photos/id/1026/300/300" alt="Image3">
+      </div>
+    </div>
+
+    <div class="face" data-url="#"><div class="text">Carbon Neutral Future</div>
+      <div class="images">
+        <img src="https://picsum.photos/id/1031/300/300" alt="Image1">
+        <img src="https://picsum.photos/id/1035/300/300" alt="Image2">
+        <img src="https://picsum.photos/id/1036/300/300" alt="Image3">
+      </div>
+    </div>
+
+    <div class="face" data-url="#"><div class="text">Innovation Technology</div></div>
+    <div class="face" data-url="#"><div class="text">Ecological Development</div></div>
+    <div class="face" data-url="#"><div class="text">Smart Environmental Protection</div></div>
+
+    <div class="hotzone top-zone" data-dir="up"></div>
+    <div class="hotzone bottom-zone" data-dir="down"></div>
+    <div class="hotzone left-zone" data-dir="left"></div>
+    <div class="hotzone right-zone" data-dir="right"></div>
+  </div>
+
+<script>
+const faces = document.querySelectorAll('.face');
+const zones = document.querySelectorAll('.hotzone');
+let current = 0;
+let timer = null;
+
+const particles = document.getElementById('particles');
+for (let i = 0; i < 60; i++) {
+  const p = document.createElement('span');
+  p.style.left = Math.random() * 100 + '%';
+  p.style.top = Math.random() * 100 + '%';
+  p.style.animationDelay = Math.random() * 8 + 's';
+  p.style.animationDuration = (Math.random() * 4 + 6) + 's';
+  particles.appendChild(p);
+}
+
+zones.forEach(zone => {
+  zone.addEventListener('mouseenter', () => {
+    timer = setTimeout(() => switchFace(zone.dataset.dir), 1500);
+  });
+  zone.addEventListener('mouseleave', () => clearTimeout(timer));
+});
+
+function switchFace(dir) {
+  const oldFace = faces[current];
+  oldFace.classList.remove('active');
+  oldFace.classList.add('fade-out');
+
+  if (dir === 'right' || dir === 'down') current = (current + 1) % faces.length;
+  else current = (current - 1 + faces.length) % faces.length;
+
+  const newFace = faces[current];
+  setTimeout(() => {
+    oldFace.classList.remove('fade-out');
+    newFace.classList.add('active');
+  }, 600);
+}
+
+faces.forEach(face => {
+  face.addEventListener('click', () => {
+    if (face.dataset.url) window.location.href = face.dataset.url;
+  });
+});
+</script>
+</body>
+</html>

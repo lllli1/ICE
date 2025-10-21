@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Green Technology News</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="green-waves"></div>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+        <h1 class="title">Green Technology & Sustainable Development News</h1>
+        <button id="toggleLayoutBtn" class="toggle-btn">Switch to Grid Layout</button>
+        <div class="controls grid-only">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search news...">
+                <button id="searchBtn" class="action-btn">🔍</button>
+            </div>
+            <button id="addBtn" class="action-btn">➕ Add News</button>
+        </div>
+        <div class="scene">
+            <div id="newsStack" class="news-stack"></div>
+        </div>
+
+        <form id="addForm" class="edit-form" style="display: none;">
+            <h2>Add News</h2>
+            <label>
+                Title:
+                <input type="text" id="addTitle" name="title" required>
+            </label>
+            <label>
+                Summary:
+                <textarea id="addSummary" name="summary" required></textarea>
+            </label>
+            <label>
+                URL:
+                <input type="url" id="addUrl" name="url" required>
+            </label>
+            <label>
+                Image (optional):
+                <input type="file" id="addImage" name="image" accept="image/*">
+            </label>
+            <div class="form-actions">
+                <button type="submit" class="action-btn">Save</button>
+                <button type="button" id="cancelAddBtn" class="action-btn cancel">Cancel</button>
+            </div>
+        </form>
+
+        <form id="editForm" class="edit-form" style="display: none;">
+            <h2>Edit News</h2>
+            <input type="hidden" id="editId" name="id">
+            <label>
+                Title:
+                <input type="text" id="editTitle" name="title" required>
+            </label>
+            <label>
+                Summary:
+                <textarea id="editSummary" name="summary" required></textarea>
+            </label>
+            <label>
+                URL:
+                <input type="url" id="editUrl" name="url" required>
+            </label>
+            <label>
+                Current Image:
+                <div id="currentImagePreview" style="display: none;">
+                    <img id="previewImage" src="" alt="Current Image">
+                </div>
+            </label>
+            <label>
+                New Image (optional):
+                <input type="file" id="editImage" name="image" accept="image/*">
+            </label>
+            <div class="form-actions">
+                <button type="submit" class="action-btn">Save</button>
+                <button type="button" id="cancelEditBtn" class="action-btn cancel">Cancel</button>
+            </div>
+        </form>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

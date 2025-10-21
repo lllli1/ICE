@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>News Details - Green Technology</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="green-waves"></div>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+        <h1 class="title">Green Technology & Sustainable Development News</h1>
+        <a href="index.html" class="toggle-btn">Back to Home</a>
+        <div id="articleList" class="article-container"></div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const particles = document.getElementById('particles');
+            if (particles) {
+                for (let i = 0; i < 60; i++) {
+                    const p = document.createElement('span');
+                    p.style.left = Math.random() * 100 + '%';
+                    p.style.top = Math.random() * 100 + '%';
+                    p.style.animationDelay = Math.random() * 8 + 's';
+                    p.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                    particles.appendChild(p);
+                }
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = parseInt(urlParams.get('id'));
+
+            async function fetchArticle() {
+                try {
+                    const res = await fetch('/articles');
+                    const articles = await res.json();
+                    if (!Array.isArray(articles)) throw new Error('Data format error');
+                    const article = articles.find(a => a.id === id);
+                    buildArticle(article);
+                } catch (e) {
+                    console.error('Failed to fetch article:', e);
+                    document.getElementById('articleList').innerHTML = '<p>Unable to load news. Please check backend service or article ID.</p>';
+                }
+            }
+
+            function buildArticle(article) {
+                const articleList = document.getElementById('articleList');
+                articleList.innerHTML = '';
+                if (article) {
+                    const articleItem = document.createElement('div');
+                    articleItem.className = 'article-item';
+                    const imageHtml = article.imageUrl 
+                        ? `<img src="${escapeHtml(article.imageUrl)}" alt="${escapeHtml(article.title || 'News Image')}" loading="lazy" onerror="this.src='/img/placeholder.jpg'">`
+                        : '';
+                    articleItem.innerHTML = `
+                        <h2>${escapeHtml(article.title || 'No Title')}</h2>
+                        ${imageHtml}
+                        <p>${escapeHtml(article.summary || '')}</p>
+                    `;
+                    articleList.appendChild(articleItem);
+                } else {
+                    articleList.innerHTML = '<p>Article not found</p>';
+                }
+            }
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            fetchArticle();
+        });
+    </script>
+</body>
+</html>

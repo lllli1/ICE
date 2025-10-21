@@ -1,0 +1,379 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+
+#intro-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a2a6c, #2d5a8c, #4a8cb8);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.earth {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 120px;
+    background: 
+        radial-gradient(circle at 30% 30%, #8BC34A, transparent 70%),
+        radial-gradient(circle at 70% 70%, #4CAF50, transparent 70%),
+        radial-gradient(circle at 50% 20%, #CDDC39, transparent 50%),
+        linear-gradient(45deg, #4CAF50, #8BC34A, #CDDC39, #8BC34A);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 60px rgba(76, 175, 80, 0.8),
+        inset 0 0 30px rgba(255, 255, 255, 0.4),
+        inset -20px -20px 30px rgba(0, 0, 0, 0.3);
+    z-index: 3;
+    animation: 
+        pulse 2s ease-in-out infinite,
+        rotate 20s linear infinite;
+    transition: all 0.5s ease-out;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 
+            0 0 60px rgba(76, 175, 80, 0.8),
+            inset 0 0 30px rgba(255, 255, 255, 0.4),
+            inset -20px -20px 30px rgba(0, 0, 0, 0.3);
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.1);
+        box-shadow: 
+            0 0 80px rgba(76, 175, 80, 1),
+            inset 0 0 40px rgba(255, 255, 255, 0.6),
+            inset -20px -20px 30px rgba(0, 0, 0, 0.3);
+    }
+}
+
+@keyframes rotate {
+    from { 
+        transform: translate(-50%, -50%) rotate(0deg); 
+    }
+    to { 
+        transform: translate(-50%, -50%) rotate(360deg); 
+    }
+}
+
+.film-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+}
+
+.film-strip {
+    position: absolute;
+    background: #000;
+    overflow: hidden;
+    opacity: 0;
+    transform-origin: center;
+    will-change: transform, opacity;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+    border: 2px solid #333;
+}
+
+.film-strip::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 20px;
+    background: #333;
+    background-image: 
+        linear-gradient(90deg, transparent 0%, transparent 40%, #000 40%, #000 60%, transparent 60%, transparent 100%),
+        repeating-linear-gradient(90deg, #000 0px, #000 8px, #555 8px, #555 16px);
+    background-size: 100% 100%, 16px 100%;
+    z-index: 2;
+}
+
+.film-strip::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 20px;
+    background: #333;
+    background-image: 
+        linear-gradient(90deg, transparent 0%, transparent 40%, #000 40%, #000 60%, transparent 60%, transparent 100%),
+        repeating-linear-gradient(90deg, #000 0px, #000 8px, #555 8px, #555 16px);
+    background-size: 100% 100%, 16px 100%;
+    z-index: 2;
+}
+
+.film-strip.horizontal::before {
+    top: 0;
+}
+
+.film-strip.horizontal::after {
+    bottom: 0;
+}
+
+.film-strip.vertical::before {
+    left: 0;
+    width: 20px;
+    height: 100%;
+    background-image: 
+        linear-gradient(180deg, transparent 0%, transparent 40%, #000 40%, #000 60%, transparent 60%, transparent 100%),
+        repeating-linear-gradient(180deg, #000 0px, #000 8px, #555 8px, #555 16px);
+}
+
+.film-strip.vertical::after {
+    right: 0;
+    width: 20px;
+    height: 100%;
+    background-image: 
+        linear-gradient(180deg, transparent 0%, transparent 40%, #000 40%, #000 60%, transparent 60%, transparent 100%),
+        repeating-linear-gradient(180deg, #000 0px, #000 8px, #555 8px, #555 16px);
+}
+
+.film-frames {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.film-strip.horizontal .film-frames {
+    flex-direction: row;
+}
+
+.film-strip.vertical .film-frames {
+    flex-direction: column;
+}
+
+.film-frame {
+    flex: none;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 1px solid #000;
+    box-sizing: border-box;
+    position: relative;
+    filter: contrast(1.1) saturate(1.2);
+}
+
+.film-frame::after {
+    content: '';
+    position: absolute;
+    background: #000;
+}
+
+.film-strip.horizontal .film-frame::after {
+    top: 0;
+    right: -1px;
+    width: 2px;
+    height: 100%;
+}
+
+.film-strip.vertical .film-frame::after {
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+}
+
+.slash-effect {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(ellipse 100% 0.3% at 50% 50%, 
+            rgba(255,255,255,0.95) 0%,
+            rgba(220,235,255,0.75) 40%,
+            transparent 100%
+        ),
+        radial-gradient(ellipse 100% 1% at 50% 50%, 
+            rgba(240,245,255,0.5) 0%,
+            rgba(200,220,255,0.3) 30%,
+            transparent 100%
+        ),
+        radial-gradient(ellipse 100% 2% at 50% 50%, 
+            rgba(220,235,255,0.2) 0%,
+            rgba(180,210,255,0.08) 20%,
+            transparent 100%
+        );
+    box-shadow: 
+        0 0 15px rgba(220,235,255,0.7),
+        0 0 35px rgba(200,220,255,0.4),
+        0 0 70px rgba(180,210,255,0.15);
+    opacity: 0;
+    z-index: 999;
+    transform-origin: center center;
+    transform: translate(-50%, -50%) rotate(45deg);
+    pointer-events: none;
+    filter: blur(0.5px);
+}
+
+.film-strip.slashed {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 0.7;
+    transition: all 0.8s ease-out;
+    filter: brightness(0.5) blur(2px);
+}
+
+#main-content {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #f5f5f5, #e0e0e0);
+    padding: 40px 20px;
+    opacity: 0;
+    animation: fadeIn 1.5s ease-out 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#main-content header {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 20px;
+}
+
+#main-content h1 {
+    font-size: 3rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#main-content p {
+    font-size: 1.2rem;
+    color: #7f8c8d;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+#main-content main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+#main-content h2 {
+    font-size: 2rem;
+    color: #34495e;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+#main-content main p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.7;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hidden {
+    display: none;
+}
+
+.show {
+    display: block;
+}
+
+.skip-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 1010;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.skip-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .earth {
+        width: 80px;
+        height: 80px;
+    }
+    
+    #main-content h1 {
+        font-size: 2.2rem;
+    }
+    
+    #main-content h2 {
+        font-size: 1.6rem;
+    }
+    
+    #main-content p {
+        font-size: 1rem;
+    }
+}
+
+.earth.covered {
+    animation: none;
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 
+        0 0 20px rgba(76, 175, 80, 0.3),
+        inset 0 0 10px rgba(255, 255, 255, 0.2);
+    filter: brightness(0.7);
+}
+
+@keyframes screenShake {
+    0%, 100% { transform: translate(0, 0); }
+    10% { transform: translate(-12px, 8px); }
+    20% { transform: translate(12px, -8px); }
+    30% { transform: translate(-10px, 10px); }
+    40% { transform: translate(10px, -10px); }
+    50% { transform: translate(-12px, 8px); }
+    60% { transform: translate(12px, -8px); }
+    70% { transform: translate(-10px, 10px); }
+    80% { transform: translate(10px, -10px); }
+    90% { transform: translate(-6px, 6px); }
+}
+
+@keyframes flashFade {
+    0% { 
+        opacity: 1; 
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.2);
+    }
+    100% { 
+        opacity: 0; 
+        transform: scale(1.5);
+    }
+}
