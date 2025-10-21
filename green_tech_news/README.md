@@ -52,10 +52,9 @@ green-tech-news/
 1. **Clone the Repository**:
 
    ```bash
-   git clone https://github.com/your-username/green-tech-news.git
-   cd green-tech-news
+   git clone https://github.com/lllli1/ICE.git
+   cd green-tech-news/backend
    ```
-//////////  
 2. **Install Dependencies**:
 
    ```bash
@@ -70,7 +69,7 @@ green-tech-news/
 4. **Run the Server**:
 
    ```bash
-   node backend/server.js
+   node server.js
    ```
 
    The server will run on `http://localhost:3000`.
